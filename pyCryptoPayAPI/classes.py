@@ -54,6 +54,7 @@ class Invoice(CrypoPayBase):
         self.description = None         # Description for this invoice.
         self.status = None              # Status of the transfer, can be “active”, “paid” or “expired”.
         self.swap_to = None             # The asset that will be attempted to be swapped into after payment.
+        self.swap_excluded_assets = None # Assets credited without conversion.
         self.is_swapped = None          # Indicates whether the swap was successful.
         self.swapped_uid = None         # Unique identifier of the swap if is_swapped is true.
         self.swapped_to = None          # Asset into which the swap was made if is_swapped is true.

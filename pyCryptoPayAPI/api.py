@@ -151,7 +151,7 @@ class pyCryptoPayAPI:
             paid_btn_name = None, paid_btn_url = None, payload = None,
             allow_comments = None, allow_anonymous = None,
             expires_in = None, currency_type = None, fiat = None,
-            accepted_assets = None, swap_to = None
+            accepted_assets = None, swap_to = None, swap_excluded_assets = None
     ):
         """
         createInvoice method
@@ -170,6 +170,7 @@ class pyCryptoPayAPI:
             openBot – “Open Bot”
             callback – “Return”
         :param swap_to : (String) Optional. The asset that will be attempted to be swapped into after the user makes a payment (the swap is not guaranteed). Supported assets: "USDT", "TON", "TRX", "ETH", "SOL", "BTC", "LTC".
+        :param swap_excluded_assets : (String) Optional. Comma-separated cryptocurrency codes, for example "USDT,TON,TRX". Payments in these assets are credited without conversion. Works only with swap_to.
         :param paid_btn_url: (String) Optional. Required if paid_btn_name is used. URL to be opened when the button is pressed. You can set any success link (for example, a link to your bot). Starts with https or http.
         :param payload: (String) Optional. Any data you want to attach to the invoice (for example, user ID or payment ID). Up to 4 KB.
         :param allow_comments: (Boolean) Optional. Allow a user to add a comment to the payment. Default is true.
@@ -197,6 +198,8 @@ class pyCryptoPayAPI:
             params["paid_btn_name"] = paid_btn_name
         if swap_to:
             params["swap_to"] = swap_to
+        if swap_excluded_assets is not None:
+            params["swap_excluded_assets"] = swap_excluded_assets
         if paid_btn_url:
             params["paid_btn_url"] = paid_btn_url
         if payload:
